@@ -1,0 +1,70 @@
+{
+  "patients": [
+    {
+      "id": "P1",
+      "age": 72,
+      "symptoms": [
+        "ChestPain",
+        "ShortnessOfBreath"
+      ],
+      "vitals": {
+        "heart_rate_bpm": 125,
+        "systolic_bp_mmhg": 90,
+        "diastolic_bp_mmhg": null,
+        "oxygen_saturation_pct": 88,
+        "temperature_c": 39,
+        "respiratory_rate_bpm": null
+      },
+      "status": "waiting"
+    },
+    {
+      "id": "P2",
+      "age": 45,
+      "symptoms": [
+        "Fever"
+      ],
+      "vitals": {
+        "heart_rate_bpm": 88,
+        "systolic_bp_mmhg": 120,
+        "diastolic_bp_mmhg": 80,
+        "oxygen_saturation_pct": 97,
+        "temperature_c": 38.2,
+        "respiratory_rate_bpm": 16
+      },
+      "status": "waiting"
+    }
+  ],
+  "resources": [
+    {
+      "id": "D1",
+      "kind": "doctor",
+      "status": "available",
+      "specialty": "cardiology"
+    },
+    {
+      "id": "N1",
+      "kind": "nurse",
+      "status": "available",
+      "specialty": null
+    },
+    {
+      "id": "EB1",
+      "kind": "emergency_bed",
+      "status": "available",
+      "specialty": null
+    },
+    {
+      "id": "ICU1",
+      "kind": "icu_bed",
+      "status": "available",
+      "specialty": null
+    },
+    {
+      "id": "MON1",
+      "kind": "equipment",
+      "status": "available",
+      "specialty": "monitor"
+    }
+  ],
+  "assignments": []
+}
