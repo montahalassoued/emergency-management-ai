@@ -1,0 +1,45 @@
+# Block 2 rule base: one definite (Horn) clause per line.
+#   NAME: Condition1 & Condition2 & ... -> Conclusion
+# Variables start with '?'. Constants are written as in the Block 1 facts
+# (resource kinds such as icu_bed, specialties such as cardiology).
+# Built-in comparisons: LessThan, LessOrEqual, GreaterThan, GreaterOrEqual,
+# NotEqual. Their variables must be bound by an earlier condition.
+#
+# Thresholds are simplified teaching values for a simulation, not medical advice.
+
+# --- Clinical signs derived from the measurements (Block 1 facts) ---
+S1: SystolicBP(?x, ?v) & LessOrEqual(?v, 90) -> LowBloodPressure(?x)
+S2: OxygenSaturation(?x, ?v) & LessThan(?v, 90) -> Hypoxemia(?x)
+S3: HeartRate(?x, ?v) & GreaterThan(?v, 100) -> Tachycardia(?x)
+S4: Temperature(?x, ?v) & GreaterOrEqual(?v, 38) -> Fever(?x)
+S5: HasSymptom(?x, Fever) -> Fever(?x)
+S6: Age(?x, ?a) & GreaterOrEqual(?a, 65) -> Elderly(?x)
+S7: RespiratoryRate(?x, ?v) & GreaterThan(?v, 22) -> Tachypnea(?x)
+
+# --- Risk from explicit medical knowledge ---
+K1: HasSymptom(?x, ChestPain) & LowBloodPressure(?x) -> HighRisk(?x)
+K2: Hypoxemia(?x) & HasSymptom(?x, ShortnessOfBreath) -> HighRisk(?x)
+K3: Tachycardia(?x) & Tachypnea(?x) & Fever(?x) -> HighRisk(?x)
+
+# --- Risk from learned evidence (Block 3: ML on current state, DL on time series) ---
+L1: ML_Risk(?x, High, ?p) & GreaterOrEqual(?p, 0.7) -> HighRisk(?x)
+L2: ML_Risk(?x, Critical, ?p) & GreaterOrEqual(?p, 0.8) -> CriticalRisk(?x)
+L3: DL_Risk(?x, High, ?p) & GreaterOrEqual(?p, 0.7) -> HighRisk(?x)
+L4: DL_Risk(?x, Critical, ?p) & GreaterOrEqual(?p, 0.8) -> CriticalRisk(?x)
+
+# --- Decisions ---
+D1: CriticalRisk(?x) -> HighRisk(?x)
+D2: HighRisk(?x) -> RequiresUrgentEvaluation(?x)
+D3: CriticalRisk(?x) -> RequiresICU(?x)
+D4: HasSymptom(?x, ChestPain) -> RequiresSpecialist(?x, cardiology)
+D5: Hypoxemia(?x) -> RequiresMonitoring(?x)
+D6: Elderly(?x) & HighRisk(?x) -> RequiresMonitoring(?x)
+
+# --- Resource needs handed to Search (Block 4): NeedsResource(patient, kind, specialty) ---
+N1: Patient(?x) -> NeedsResource(?x, doctor, any)
+N2: RequiresSpecialist(?x, ?s) -> NeedsResource(?x, doctor, ?s)
+N3: RequiresICU(?x) -> NeedsResource(?x, icu_bed, any)
+N4: RequiresUrgentEvaluation(?x) -> NeedsResource(?x, emergency_bed, any)
+N5: Fever(?x) -> NeedsResource(?x, emergency_bed, any)
+N6: HasSymptom(?x, AbdominalPain) -> NeedsResource(?x, exam_room, any)
+N7: RequiresMonitoring(?x) -> NeedsResource(?x, equipment, monitor)

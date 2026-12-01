@@ -28,10 +28,23 @@ The project is being developed in six blocks:
 
 ## Current implementation
 
-**Block 1 is implemented; Blocks 2–6 are planned.** The current Python
+**Blocks 1 and 2 are implemented; Blocks 3–6 are planned.** The current Python
 command-line prototype stores the environment as JSON and can add or update
 patients and resources, track availability and assignments, and export the
 state as predicate/arguments facts for the reasoning component.
+
+Block 2 (`reasoning.py`, `reason.py`, `data/rules.txt`) builds a Knowledge Base
+from those facts and the rule file, accepts ML/DL predictions as evidence
+(`ML_Risk(P1, High, 0.87)`, `DL_Risk(P1, Critical, 0.91)`), and provides:
+
+- **unification** (Robinson's algorithm with occurs check) with a step trace;
+- **deduction** by forward chaining, with an inference trace and a derivation
+  tree for every conclusion;
+- **resolution** refutation: the negated query is resolved against the given
+  facts and rule clauses until the empty clause □ is derived; every step shows
+  the clause, the unifier θ and the resolvent; failed queries list their dead ends;
+- **requirements** for Search: per-patient priority and resource needs
+  (`NeedsResource(patient, kind, specialty)`), returned as JSON.
 
 This is an educational simulation and decision-support prototype only. It must
 not be used for real medical diagnosis or treatment recommendations.
@@ -59,6 +72,33 @@ file. Use `--state path\to\file.json` to work with a separate scenario. For
 example, `data\initial_state.json` is the supplied starting scenario. A
 resource may be assigned to at most one patient; availability and assignment
 status are validated together.
+
+## Run the Block 2 reasoning component
+
+```text
+python reason.py demo
+python reason.py rules
+python reason.py infer --dl P1:Critical:0.91 --explain "RequiresICU(P1)"
+python reason.py ask "RequiresICU(P1)" --dl P1:Critical:0.91
+python reason.py ask "RequiresUrgentEvaluation(?who)"
+python reason.py unify "RequiresSpecialist(?x, Cardiology)" "RequiresSpecialist(P1, Cardiology)"
+python reason.py requirements --ml P1:High:0.87 --dl P1:Critical:0.91
+```
+
+Variables start with `?`. Rules live in `data/rules.txt`, one per line, as
+`NAME: Condition1 & Condition2 -> Conclusion`. From Python, other blocks use:
+
+```python
+from reasoning import KnowledgeBase
+kb = KnowledgeBase.from_environment(environment)       # Block 1 -> KB
+kb.add_prediction("DL", "P1", "Critical", 0.91)         # Block 3 -> KB
+kb.ask("RequiresICU(P1)").format()                      # resolution trace
+kb.requirements()                                       # input for Block 4
+kb.holds("CriticalRisk(P1)")                            # precondition check for Block 5
+```
+
+When the environment changes (Block 6), rebuild the KB with
+`KnowledgeBase.from_environment` and add the latest predictions again.
 
 ## Run tests
 
