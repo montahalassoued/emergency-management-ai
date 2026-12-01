@@ -1,4 +1,4 @@
-# GL4 Integrated Intelligent Agent for Emergency Management
+# Integrated Intelligent Agent for Emergency Management
 
 This project is an educational prototype for a simulated emergency department.
 Its goal is to bring several Artificial Intelligence techniques together in
