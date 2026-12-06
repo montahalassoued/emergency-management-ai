@@ -1,0 +1,66 @@
+{
+  "base": "end_to_end.json",
+  "description": "The example of the project statement: before the plan is completed, a second critical patient arrives and the ICU bed becomes unavailable.",
+  "events": [
+    {
+      "after_step": 2,
+      "type": "new_patient",
+      "note": "ambulance arrival",
+      "patient": {
+        "id": "P4",
+        "age": 80,
+        "symptoms": [
+          "ShortnessOfBreath",
+          "Confusion"
+        ],
+        "vitals": {
+          "heart_rate_bpm": 128,
+          "systolic_bp_mmhg": 86,
+          "oxygen_saturation_pct": 86,
+          "temperature_c": 38.5,
+          "respiratory_rate_bpm": 28
+        }
+      },
+      "history": [
+        {
+          "t": 1,
+          "heart_rate_bpm": 100,
+          "systolic_bp_mmhg": 112,
+          "oxygen_saturation_pct": 94,
+          "temperature_c": 38.0,
+          "respiratory_rate_bpm": 20
+        },
+        {
+          "t": 2,
+          "heart_rate_bpm": 109,
+          "systolic_bp_mmhg": 104,
+          "oxygen_saturation_pct": 92,
+          "temperature_c": 38.2,
+          "respiratory_rate_bpm": 23
+        },
+        {
+          "t": 3,
+          "heart_rate_bpm": 119,
+          "systolic_bp_mmhg": 95,
+          "oxygen_saturation_pct": 89,
+          "temperature_c": 38.4,
+          "respiratory_rate_bpm": 26
+        },
+        {
+          "t": 4,
+          "heart_rate_bpm": 128,
+          "systolic_bp_mmhg": 86,
+          "oxygen_saturation_pct": 86,
+          "temperature_c": 38.5,
+          "respiratory_rate_bpm": 28
+        }
+      ]
+    },
+    {
+      "after_step": 2,
+      "type": "resource_unavailable",
+      "resource": "ICU1",
+      "note": "ICU bed out of service (equipment failure)"
+    }
+  ]
+}

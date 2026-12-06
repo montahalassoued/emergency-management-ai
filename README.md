@@ -62,6 +62,16 @@ dataset of 3000 patients (`data/patients.csv`, `data/vital_series.csv`):
 This is an educational simulation and decision-support prototype only. It must
 not be used for real medical diagnosis or treatment recommendations.
 
+## Documentation
+
+* Full report: [`report/report.md`](report/report.md) and [`report/report.pdf`](report/report.pdf)
+  (rebuild the PDF with `python report/build_pdf.py`)
+* One document per block: [Block 1](docs/block1_environment.md),
+  [Block 2](docs/block2_reasoning.md), [Block 3](docs/block3_learning.md),
+  [Block 4](docs/block4_search.md), [Block 5](docs/block5_planning.md),
+  [Block 6](docs/block6_agent.md)
+* Demonstration script: [`docs/demo.md`](docs/demo.md)
+
 ## Requirements
 
 Python 3.10 or later. Blocks 1 and 2 use only the standard library; Block 3
@@ -83,15 +93,16 @@ effects, a forward A* that orders them, and a plan validator.
 Block 6 (`agent.py`, `data/scenarios/`) chains everything into one agent that
 executes its plan step by step, checks preconditions before each action, and
 deliberates again when the environment changes (ICU bed lost, new critical
-patient, deterioration). See [`docs/block6_agent.md`](docs/block6_agent.md).
+patient, both at once, deterioration). See [`docs/block6_agent.md`](docs/block6_agent.md).
 
 ## Run the complete agent
 
 ```text
-python agent.py demo                                         # complete scenario + 3 dynamic scenarios
+python agent.py demo                                         # complete scenario + 4 dynamic scenarios
 python agent.py run data/scenarios/end_to_end.json
 python agent.py run data/scenarios/dynamic_icu_unavailable.json
 python agent.py --quiet run data/scenarios/dynamic_new_critical.json
+python agent.py run data/scenarios/dynamic_new_critical_and_icu_lost.json
 python agent.py list
 ```
 
