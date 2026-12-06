@@ -83,15 +83,16 @@ effects, a forward A* that orders them, and a plan validator.
 Block 6 (`agent.py`, `data/scenarios/`) chains everything into one agent that
 executes its plan step by step, checks preconditions before each action, and
 deliberates again when the environment changes (ICU bed lost, new critical
-patient, deterioration). See [`docs/block6_agent.md`](docs/block6_agent.md).
+patient, both at once, deterioration). See [`docs/block6_agent.md`](docs/block6_agent.md).
 
 ## Run the complete agent
 
 ```text
-python agent.py demo                                         # complete scenario + 3 dynamic scenarios
+python agent.py demo                                         # complete scenario + 4 dynamic scenarios
 python agent.py run data/scenarios/end_to_end.json
 python agent.py run data/scenarios/dynamic_icu_unavailable.json
 python agent.py --quiet run data/scenarios/dynamic_new_critical.json
+python agent.py run data/scenarios/dynamic_new_critical_and_icu_lost.json
 python agent.py list
 ```
 

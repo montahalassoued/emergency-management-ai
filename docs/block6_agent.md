@@ -140,6 +140,18 @@ along with an emergency bed. P2 waits for a doctor. P1's remaining actions
   changes from normal to critical and the agent replans. P2 now receives D2
   and an emergency bed before P3.
 
+### 4.5 New critical patient and ICU loss together (`dynamic_new_critical_and_icu_lost.json`)
+
+The situation of the project statement's end-to-end example. After step 2 (P1
+holds ICU1 and D1), P4 arrives *and* ICU1 goes out of service. The agent finds
+two reasons to reconsider: `TransferToICU(P1, ICU1)` can no longer be executed,
+and P4 is not covered. Both patients are critical (ML Critical 0.87 and DL
+Critical 0.99 for P4) and there is no ICU bed left, so Search (cost 184) gives
+each of them an emergency bed as degraded care: P1 keeps D1 and gets EB1 and
+the monitor, P4 gets D2 and EB2. The only monitor stays with P1, P4's monitor
+need is deferred, and P2 and P3 wait for the resources to be freed. The new
+plan (10 actions) is valid and fully executed.
+
 ## 5. Running
 
 ```text
@@ -147,6 +159,7 @@ python agent.py list                                         # bundled scenarios
 python agent.py run data/scenarios/end_to_end.json           # complete trace
 python agent.py run data/scenarios/dynamic_icu_unavailable.json
 python agent.py --quiet run data/scenarios/dynamic_new_critical.json
+python agent.py run data/scenarios/dynamic_new_critical_and_icu_lost.json
 python agent.py --strategy ucs demo                          # all scenarios, decisions by UCS
 ```
 

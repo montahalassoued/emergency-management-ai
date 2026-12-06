@@ -52,8 +52,21 @@ class AgentScenarioTests(unittest.TestCase):
         self.assertEqual(agent.deliberations[-1].requirements["P2"]["priority"], "critical")
         self.assertTrue(any("priority changed" in line for line in lines))
 
+    def test_new_critical_patient_and_icu_loss_together(self) -> None:
+        agent, lines = self.run_scenario("dynamic_new_critical_and_icu_lost")
+        self.assertEqual(len(agent.deliberations), 2)
+        self.assertTrue(any("P4 is not covered" in line for line in lines))
+        replanned = agent.deliberations[1]
+        allocation = replanned.chosen.allocation()
+        self.assertEqual(replanned.requirements["P4"]["priority"], "critical")
+        self.assertNotIn("ICU1", sum(allocation.values(), []))
+        self.assertIn("D2", allocation["P4"])
+        self.assertIn("Placed(P1)", agent.progress)
+        self.assertIn("Placed(P4)", agent.progress)
+
     def test_every_executed_plan_is_valid(self) -> None:
-        for name in ("end_to_end", "dynamic_icu_unavailable", "dynamic_new_critical", "dynamic_deterioration"):
+        for name in ("end_to_end", "dynamic_icu_unavailable", "dynamic_new_critical", "dynamic_deterioration",
+                     "dynamic_new_critical_and_icu_lost"):
             agent, _ = self.run_scenario(name)
             for deliberation in agent.deliberations:
                 self.assertEqual(deliberation.plan_issues, [], name)
