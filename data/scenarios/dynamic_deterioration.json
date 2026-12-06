@@ -1,0 +1,10 @@
+{
+  "base": "end_to_end.json",
+  "description": "P2's vitals deteriorate while the plan runs: the DL model re-evaluates P2 and the priorities change.",
+  "events": [
+    {"after_step": 3, "type": "vitals_update", "patient": "P2", "note": "nurse records a new set of vitals",
+     "vitals": {"heart_rate_bpm": 104, "systolic_bp_mmhg": 104, "oxygen_saturation_pct": 93, "temperature_c": 38.9, "respiratory_rate_bpm": 22}},
+    {"after_step": 4, "type": "vitals_update", "patient": "P2", "note": "P2 keeps getting worse",
+     "vitals": {"heart_rate_bpm": 122, "systolic_bp_mmhg": 92, "oxygen_saturation_pct": 89, "temperature_c": 39.4, "respiratory_rate_bpm": 27}}
+  ]
+}

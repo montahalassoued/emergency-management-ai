@@ -28,7 +28,7 @@ The project is being developed in six blocks:
 
 ## Current implementation
 
-**Blocks 1, 2 and 3 are implemented; Blocks 4–6 are planned.** The current Python
+**All six blocks are implemented** (Block 5 in a minimal form used by the agent). The current Python
 command-line prototype stores the environment as JSON and can add or update
 patients and resources, track availability and assignments, and export the
 state as predicate/arguments facts for the reasoning component.
@@ -69,6 +69,37 @@ needs numpy and scikit-learn:
 
 ```text
 pip install -r requirements.txt
+```
+
+Block 4 (`search.py`, `allocate.py`) formulates resource allocation as a
+state-space search over the needs derived by the KB, with a cost that
+penalises waiting by priority and degraded care. It implements Uniform Cost
+Search, A* with an admissible heuristic, and greedy search for comparison
+(see [`docs/block4_search.md`](docs/block4_search.md)).
+
+Block 5 (`planning.py`) is a STRIPS planner: actions with preconditions and
+effects, a forward A* that orders them, and a plan validator.
+
+Block 6 (`agent.py`, `data/scenarios/`) chains everything into one agent that
+executes its plan step by step, checks preconditions before each action, and
+deliberates again when the environment changes (ICU bed lost, new critical
+patient, deterioration). See [`docs/block6_agent.md`](docs/block6_agent.md).
+
+## Run the complete agent
+
+```text
+python agent.py demo                                         # complete scenario + 3 dynamic scenarios
+python agent.py run data/scenarios/end_to_end.json
+python agent.py run data/scenarios/dynamic_icu_unavailable.json
+python agent.py --quiet run data/scenarios/dynamic_new_critical.json
+python agent.py list
+```
+
+## Run the Block 4 search component
+
+```text
+python allocate.py solve        # allocation for data/initial_state.json with UCS, A* and greedy
+python allocate.py compare      # experiments: cost, explored states and time vs problem size
 ```
 
 ## Run the current Block 1 prototype
@@ -153,5 +184,4 @@ The completed agent is intended to:
 5. Plan a valid ordered sequence of actions for that allocation.
 6. Re-run the relevant steps when a patient or resource state changes.
 
-This workflow describes the project objective; only the Block 1 environment
-model and CLI are implemented so far.
+`python agent.py demo` runs this workflow on the scenarios in `data/scenarios/`.

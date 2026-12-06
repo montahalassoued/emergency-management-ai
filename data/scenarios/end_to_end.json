@@ -1,0 +1,43 @@
+{
+  "description": "Complete scenario of the project statement: three patients, two doctors, two emergency beds, one ICU bed.",
+  "environment": {
+    "patients": [
+      {"id": "P1", "age": 72, "symptoms": ["ChestPain", "ShortnessOfBreath"],
+       "vitals": {"heart_rate_bpm": 125, "systolic_bp_mmhg": 90, "oxygen_saturation_pct": 88, "temperature_c": 39}},
+      {"id": "P2", "age": 45, "symptoms": ["Fever"],
+       "vitals": {"heart_rate_bpm": 88, "systolic_bp_mmhg": 120, "diastolic_bp_mmhg": 80, "oxygen_saturation_pct": 97, "temperature_c": 38.2, "respiratory_rate_bpm": 16}},
+      {"id": "P3", "age": 30, "symptoms": ["AbdominalPain"],
+       "vitals": {"heart_rate_bpm": 78, "systolic_bp_mmhg": 118, "diastolic_bp_mmhg": 76, "oxygen_saturation_pct": 99, "temperature_c": 36.9, "respiratory_rate_bpm": 14}}
+    ],
+    "resources": [
+      {"id": "D1", "kind": "doctor", "specialty": "cardiology"},
+      {"id": "D2", "kind": "doctor", "specialty": "general"},
+      {"id": "EB1", "kind": "emergency_bed"},
+      {"id": "EB2", "kind": "emergency_bed"},
+      {"id": "ICU1", "kind": "icu_bed"},
+      {"id": "MON1", "kind": "equipment", "specialty": "monitor"},
+      {"id": "N1", "kind": "nurse"}
+    ],
+    "assignments": []
+  },
+  "histories": {
+    "P1": [
+      {"t": 1, "heart_rate_bpm": 105, "systolic_bp_mmhg": 110, "oxygen_saturation_pct": 95, "temperature_c": 38.4},
+      {"t": 2, "heart_rate_bpm": 112, "systolic_bp_mmhg": 105, "oxygen_saturation_pct": 93, "temperature_c": 38.6},
+      {"t": 3, "heart_rate_bpm": 118, "systolic_bp_mmhg": 98, "oxygen_saturation_pct": 91, "temperature_c": 38.8},
+      {"t": 4, "heart_rate_bpm": 125, "systolic_bp_mmhg": 90, "oxygen_saturation_pct": 88, "temperature_c": 39.0}
+    ],
+    "P2": [
+      {"t": 1, "heart_rate_bpm": 84, "systolic_bp_mmhg": 122, "oxygen_saturation_pct": 98, "temperature_c": 37.9, "respiratory_rate_bpm": 16},
+      {"t": 2, "heart_rate_bpm": 86, "systolic_bp_mmhg": 121, "oxygen_saturation_pct": 97, "temperature_c": 38.1, "respiratory_rate_bpm": 16},
+      {"t": 3, "heart_rate_bpm": 87, "systolic_bp_mmhg": 120, "oxygen_saturation_pct": 97, "temperature_c": 38.2, "respiratory_rate_bpm": 16},
+      {"t": 4, "heart_rate_bpm": 88, "systolic_bp_mmhg": 120, "oxygen_saturation_pct": 97, "temperature_c": 38.2, "respiratory_rate_bpm": 16}
+    ],
+    "P3": [
+      {"t": 1, "heart_rate_bpm": 80, "systolic_bp_mmhg": 117, "oxygen_saturation_pct": 99, "temperature_c": 36.8, "respiratory_rate_bpm": 14},
+      {"t": 2, "heart_rate_bpm": 79, "systolic_bp_mmhg": 118, "oxygen_saturation_pct": 99, "temperature_c": 36.9, "respiratory_rate_bpm": 14},
+      {"t": 3, "heart_rate_bpm": 78, "systolic_bp_mmhg": 118, "oxygen_saturation_pct": 99, "temperature_c": 36.9, "respiratory_rate_bpm": 14}
+    ]
+  },
+  "events": []
+}
