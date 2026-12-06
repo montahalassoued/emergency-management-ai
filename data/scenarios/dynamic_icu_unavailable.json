@@ -1,0 +1,7 @@
+{
+  "base": "end_to_end.json",
+  "description": "The only ICU bed goes out of service before P1 is transferred: the agent must find another place for P1.",
+  "events": [
+    {"after_step": 1, "type": "resource_unavailable", "resource": "ICU1", "note": "ICU bed out of service (equipment failure)"}
+  ]
+}
