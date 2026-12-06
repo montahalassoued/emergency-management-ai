@@ -1,0 +1,15 @@
+{
+  "_comment": "Recorded vital-sign readings per patient, oldest first, used by the Block 3 GRU. The last reading matches the patient's current vitals in initial_state.json.",
+  "P1": [
+    {"t": 1, "heart_rate_bpm": 105, "systolic_bp_mmhg": 110, "oxygen_saturation_pct": 95, "temperature_c": 38.4},
+    {"t": 2, "heart_rate_bpm": 112, "systolic_bp_mmhg": 105, "oxygen_saturation_pct": 93, "temperature_c": 38.6},
+    {"t": 3, "heart_rate_bpm": 118, "systolic_bp_mmhg": 98, "oxygen_saturation_pct": 91, "temperature_c": 38.8},
+    {"t": 4, "heart_rate_bpm": 125, "systolic_bp_mmhg": 90, "oxygen_saturation_pct": 88, "temperature_c": 39.0}
+  ],
+  "P2": [
+    {"t": 1, "heart_rate_bpm": 84, "systolic_bp_mmhg": 122, "oxygen_saturation_pct": 98, "temperature_c": 37.9, "respiratory_rate_bpm": 16},
+    {"t": 2, "heart_rate_bpm": 86, "systolic_bp_mmhg": 121, "oxygen_saturation_pct": 97, "temperature_c": 38.1, "respiratory_rate_bpm": 16},
+    {"t": 3, "heart_rate_bpm": 87, "systolic_bp_mmhg": 120, "oxygen_saturation_pct": 97, "temperature_c": 38.2, "respiratory_rate_bpm": 16},
+    {"t": 4, "heart_rate_bpm": 88, "systolic_bp_mmhg": 120, "oxygen_saturation_pct": 97, "temperature_c": 38.2, "respiratory_rate_bpm": 16}
+  ]
+}
