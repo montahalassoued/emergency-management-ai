@@ -2,6 +2,8 @@
 
 **GL4 Artificial Intelligence – Integrated AI Agent Project, 2026**
 
+**Authors:** Montaha Lassoued, Rayen Laglag, Moetez Fradi, Tasnim Chaouch
+
 | Member | Role | Blocks |
 |---|---|---|
 | Montaha Lassoued | M1 | Block 1 (environment, knowledge representation), Block 5 (planning) |
