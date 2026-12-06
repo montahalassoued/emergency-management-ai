@@ -28,7 +28,7 @@ The project is being developed in six blocks:
 
 ## Current implementation
 
-**Blocks 1 and 2 are implemented; Blocks 3–6 are planned.** The current Python
+**Blocks 1, 2 and 3 are implemented; Blocks 4–6 are planned.** The current Python
 command-line prototype stores the environment as JSON and can add or update
 patients and resources, track availability and assignments, and export the
 state as predicate/arguments facts for the reasoning component.
@@ -46,12 +46,30 @@ from those facts and the rule file, accepts ML/DL predictions as evidence
 - **requirements** for Search: per-patient priority and resource needs
   (`NeedsResource(patient, kind, specialty)`), returned as JSON.
 
+Block 3 (`dataset.py`, `learning.py`, `learn.py`) learns risk from a synthetic
+dataset of 3000 patients (`data/patients.csv`, `data/vital_series.csv`):
+
+- **Machine Learning** on the current state (age, latest vitals, symptoms):
+  Logistic Regression, Decision Tree and Random Forest tuned by cross-validation;
+  the best one (Random Forest) produces `ML_Risk(P, Level, p)`;
+- **Deep Learning** on the evolution of the vitals: a GRU recurrent network
+  (numpy, backpropagation through time) produces `DL_Risk(P, Level, p)`;
+- evaluation with accuracy, precision, recall, F1 and confusion matrices, and
+  a discussion of limitations in [`docs/block3_learning.md`](docs/block3_learning.md);
+- `RiskPredictor.add_evidence(kb, environment, histories)` inserts the
+  predictions into the Block 2 Knowledge Base, where rules L1–L4 interpret them.
+
 This is an educational simulation and decision-support prototype only. It must
 not be used for real medical diagnosis or treatment recommendations.
 
 ## Requirements
 
-Python 3.10 or later; no third-party packages are required.
+Python 3.10 or later. Blocks 1 and 2 use only the standard library; Block 3
+needs numpy and scikit-learn:
+
+```text
+pip install -r requirements.txt
+```
 
 ## Run the current Block 1 prototype
 
@@ -95,6 +113,23 @@ kb.add_prediction("DL", "P1", "Critical", 0.91)         # Block 3 -> KB
 kb.ask("RequiresICU(P1)").format()                      # resolution trace
 kb.requirements()                                       # input for Block 4
 kb.holds("CriticalRisk(P1)")                            # precondition check for Block 5
+```
+
+## Run the Block 3 learning component
+
+```text
+python learn.py train      # train the ML models and the GRU, print the evaluation
+python learn.py report     # evaluation of the saved models (models/ is created on first use)
+python learn.py predict    # risk predictions for data/initial_state.json
+python learn.py demo       # predictions -> KB facts -> CriticalRisk / RequiresICU
+```
+
+The GRU reads the vital-sign history in `data/vitals_history.json`. From Python:
+
+```python
+from learning import RiskPredictor
+predictor = RiskPredictor.load_or_train()
+predictor.add_evidence(kb, environment, histories)       # ML_Risk / DL_Risk facts
 ```
 
 When the environment changes (Block 6), rebuild the KB with
